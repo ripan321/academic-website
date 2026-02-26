@@ -1,0 +1,480 @@
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+
+/* --- 1. PROFILE SECTION (Home Page) --- */
+.profileSection {
+  display: flex;
+  gap: 3rem;
+  margin-bottom: 5rem;
+  align-items: flex-start;
+}
+
+.imageWrapper {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  border-radius: 18px;
+  border: 3px solid rgba(173, 165, 165, 0.582);
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  flex-shrink: 0;
+}
+
+.profileImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.imageOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.imageWrapper:hover .imageOverlay {
+  opacity: 1;
+}
+
+.cvButton {
+  padding: 5px 18px;
+  background-color: #0070f3;
+  color: white !important;
+  text-decoration: none;
+  border-radius: 25px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  border: 1px solid white;
+}
+
+/* --- 2. TYPOGRAPHY & HEADINGS --- */
+.info h1 {
+  font-size: 2.8rem;
+  margin: 0;
+  color: #111;
+}
+
+.title {
+  font-size: 1.2rem;
+  color: #666;
+  margin: 0.5rem 0;
+}
+
+.group {
+  color: #0070f3;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.emailLink {
+  display: block;
+  color: #0070f3;
+  text-decoration: none;
+}
+
+.bio {
+  line-height: 1.8;
+  color: #444;
+  font-size: 1.05rem;
+  margin-top: 1.5rem;
+}
+
+.sectionHeading {
+  font-size: 2.2rem;
+  margin-bottom: 1.5rem;
+  color: #111;
+  font-weight: 700;
+}
+
+/* --- 3. PUBLICATIONS HEADER (60% Intro + Stats) --- */
+.pubHeaderFlex {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.introSearchColumn {
+  width: 60%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.researchIntro60 {
+  color: #64748b;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* --- 4. CIRCULAR ANIMATED STATS --- */
+.statsContainer {
+  display: flex;
+  gap: 2.5rem;
+  padding-top: 0.5rem;
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.circleWrapper {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.circleBg {
+  fill: none;
+  stroke: #f1f5f9;
+  stroke-width: 4;
+}
+
+.circleFill {
+  fill: none;
+  stroke: #18846f; /* Light Teal color fill */
+  stroke-width: 4;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+.circleText {
+  position: absolute;
+  font-size: 1.1rem;
+  font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.statLabel {
+  font-size: 0.8rem;
+  font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  font-weight: 1000;
+  color: #555f6d;
+  letter-spacing: 0.1em;
+}
+
+/* --- 5. SEARCH & FILTERS (SIDE-BY-SIDE) --- */
+.filterContainer1 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.filterContainer {
+  display: flex;
+  gap: 12px;
+}
+
+.filterBtn {
+  padding: 8px 18px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #64748b;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.activeFilter {
+  background: #1e293b !important;
+  color: #ffffff !important;
+  border-color: #1e293b;
+}
+
+/* Fixed Search Icon Position */
+.searchWrapper {
+  position: relative;
+  width: 100%;
+  max-width: 350px;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%); /* Centers icon vertically */
+  color: #94a3b8;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 10px 12px 10px 40px; /* Space on left for icon */
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: #0070f3;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(0, 112, 243, 0.1);
+}
+
+/* --- 6. SHARED CARD LAYOUT (Publications, Students, Teaching) --- */
+.pubList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.pubCardBox {
+  background: #eee6e6c4;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 1.5rem 1.5rem 1.5rem 2rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.accentBar {
+  position: absolute;
+  left: 0;
+  top: 1rem;
+  bottom: 1rem;
+  width: 4px;
+  background-color: #0070f3;
+  border-radius: 0 4px 4px 0;
+}
+
+.pubCardBox:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+.pubTopRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.pubBadge {
+  background: #1e293b;
+  color: white;
+  font-size: 0.7rem;
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.pubYearContainer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+.pubTitle {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 6px 0;
+  line-height: 1.4;
+}
+
+.pubAuthors {
+  color: #64748b;
+  font-size: 0.95rem;
+  margin: 0 0 12px 0;
+}
+
+.pubBottomSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.pubVenue {
+  font-style: italic;
+  color: #475569;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.viewPaper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #0070f3;
+  font-size: 0.9rem;
+  text-decoration: none;
+  font-weight: 600;
+  width: fit-content;
+}
+
+.viewPaper:hover {
+  text-decoration: underline;
+}
+
+/* --- 7. STUDENT PAGE STYLES --- */
+.studentYear {
+  color: #64748b;
+  font-size: 0.95rem;
+  margin-bottom: 1.2rem;
+  font-weight: 500;
+}
+
+.focusSection {
+  margin-bottom: 0.8rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #b0b6b949;
+}
+
+.focusLabel {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #646d7a;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.4rem;
+}
+
+.focusText {
+  color: #1e293b;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+/* --- 8. TEACHING PAGE STYLES --- */
+.teachingCardContent {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+.iconBox {
+  background: #f1f5f9;
+  padding: 12px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.teachingIcon {
+  color: #475569;
+}
+
+.teachingInfo {
+  flex: 1;
+}
+
+.courseCode {
+  font-weight: 700;
+  color: #1e293b;
+  font-size: 1rem;
+}
+
+.semesterBadge {
+  background: #ffffff;
+  color: #475569;
+  font-size: 0.75rem;
+  padding: 2px 10px;
+  border-radius: 6px;
+  font-weight: 600;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.graduateLevel {
+  color: #0070f3;
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin-top: 10px;
+}
+
+/* --- 9. RESEARCH PAGE STYLES --- */
+.researchGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.tagContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 1rem;
+}
+
+.researchTag {
+  font-size: 0.75rem;
+  background: #f1f5f9;
+  padding: 4px 12px;
+  border-radius: 6px;
+  color: #334155;
+  font-weight: 500;
+  border: 1px solid #e2e8f0;
+}
+
+.noResults {
+  text-align: center;
+  padding: 3rem;
+  color: #94a3b8;
+  font-style: italic;
+}
+
+/* --- 10. RESPONSIVE LAYOUT --- */
+@media (max-width: 900px) {
+  .filterContainer1 {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .searchWrapper {
+    max-width: 100%;
+  }
+  .pubHeaderFlex {
+    flex-direction: column;
+  }
+  .introSearchColumn {
+    width: 100%;
+  }
+  .statsContainer {
+    justify-content: center;
+    width: 100%;
+  }
+  .profileSection {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}

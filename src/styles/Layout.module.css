@@ -1,0 +1,121 @@
+.container {
+  display: flex;
+  min-height: 100vh;
+  background-color: #ffffff;
+}
+
+.sidebar {
+  width: 280px;
+  background-color: #193b46; /* Dark professional blue from your screenshots */
+  color: #ffffff;
+  height: 100vh;
+  position: fixed;
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+  overflow-y: auto;
+}
+
+.logoSection {
+  margin-bottom: 2rem;
+  padding: 0 1rem;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+  font-weight: bold;
+  line-height: 1.3;
+  color: #ffffff;
+}
+
+.dept {
+  font-size: 0.95rem;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  color: #bdc3c7;
+  margin-top: 0.4rem;
+  display: block;
+}
+
+.navLinks {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem; /* Tighter gap for a clean look */
+}
+
+/* Base style for all sidebar items */
+.navItem, .navLinks a {
+  text-decoration: none;
+  color: #bdc3c7;
+  font-size: 1rem;
+  font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  transition: all 0.3s ease; /* Smooth transition for hover */
+  cursor: pointer;
+  border-left: 4px solid transparent; /* Placeholder for active state */
+}
+
+/* Hover Effect: Subtle slide and brighten */
+.navLinks a:hover, .navItem:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  transform: translateX(5px);
+}
+
+/* Active Highlight: Matches the blue-line style from your reference */
+.active {
+  background-color: rgba(255, 255, 255, 0.15) !important;
+  color: #ffffff !important;
+  font-weight: 500;
+  border-left: 4px solid #0070f3 !important; /* Blue vertical highlight */
+}
+
+.linkContent {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Special case for Students to keep the chevron on the right */
+.navItem {
+  justify-content: space-between;
+}
+
+/* Sub-menu (PhD/Masters) Styling */
+.subMenu {
+  list-style: none;
+  padding: 0.5rem 0 0.5rem 3.5rem; /* Indents text under the 'Students' label */
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.subMenu a {
+  font-size: 0.9rem;
+  color: #bdc3c7;
+  padding: 0;
+  border-left: none !important; /* No blue line for sub-menu items */
+}
+
+.subMenu a:hover, .subActive {
+  color: #ffffff !important;
+  background: transparent !important;
+  transform: none !important;
+}
+
+/* Main Content Area */
+.content {
+  margin-left: 280px; /* Must match sidebar width exactly */
+  padding: 3rem 4rem;
+  width: calc(100% - 280px);
+  min-height: 100vh;
+}
